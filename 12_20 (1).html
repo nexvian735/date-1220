@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎄 12/20 寶寶貝貝約會大冒險 ✨</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC, Zen Maru Gothic, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 Canvas Confetti 彩帶效果 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- 引入 Gun.js 開箱即用免設定 P2P 雲端即時同步引擎 -->
+    <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF9',
+                        paper: '#FAF5EB',
+                        berry: '#D94E5A',
+                        berryDark: '#B83743',
+                        gold: '#EAB308',
+                        goldLight: '#FEF9C3',
+                        pine: '#2D5A4C',
+                        pineLight: '#E6F0EC',
+                        cocoa: '#4A3B32',
+                        cocoaLight: '#7C685B'
+                    },
+                    fontFamily: {
+                        sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+                        hand: ['"Caveat"', '"Zen Maru Gothic"', 'cursive']
+                    },
+                    boxShadow: {
+                        'polaroid': '0 10px 25px -5px rgba(74, 59, 50, 0.12), 0 4px 10px -2px rgba(74, 59, 50, 0.06)',
+                        'stamp': '0 0 0 3px #D94E5A, inset 0 0 0 2px #D94E5A'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自訂背景紙張紋理與動畫效果 */
+        body {
+            background-color: #FFFDF9;
+            background-image: 
+                radial-gradient(#E5DEC9 1px, transparent 1px),
+                radial-gradient(#E5DEC9 1px, #FFFDF9 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #4A3B32;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 拍立得與紙膠帶效果 */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 110px;
+            height: 26px;
+            background: rgba(217, 78, 90, 0.78);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            z-index: 10;
+            border-left: 2px dashed rgba(255,255,255,0.4);
+            border-right: 2px dashed rgba(255,255,255,0.4);
+        }
+
+        .washi-tape-pine {
+            background: rgba(45, 90, 76, 0.78);
+            transform: translateX(-50%) rotate(1.8deg);
+        }
+
+        .washi-tape-gold {
+            background: rgba(234, 179, 8, 0.82);
+            transform: translateX(-50%) rotate(-1.2deg);
+        }
+
+        /* 盲盒遮罩微光與動畫 */
+        .mystery-cover {
+            background: linear-gradient(135deg, #2D5A4C 0%, #1F4036 100%);
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.04) 0px,
+                rgba(255, 255, 255, 0.04) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 完成印章蓋下動畫 */
+        @keyframes stampPop {
+            0% { transform: scale(2.5) rotate(-25deg); opacity: 0; }
+            60% { transform: scale(0.9) rotate(-10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-12deg); opacity: 0.92; }
+        }
+
+        .stamp-badge {
+            animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border: 3px double #D94E5A;
+            color: #D94E5A;
+            transform: rotate(-12deg);
+            background: rgba(255, 253, 249, 0.92);
+        }
+
+        /* 漂浮雪花裝飾 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(8deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* 轉盤搖晃動畫 */
+        @keyframes spinShake {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-12deg) scale(1.08); }
+            50% { transform: rotate(12deg) scale(1.12); }
+            75% { transform: rotate(-8deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .spinning {
+            animation: spinShake 0.4s ease-in-out infinite;
+        }
+
+        /* 自訂滑桿樣式 */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #D94E5A;
+            border: 3px solid #FFFDF9;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            cursor: pointer;
+            margin-top: -7px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #F3E8D8;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28 selection:bg-berry selection:text-white">
+
+    <!-- 頂部固定狀態列 & 愛心進度條 -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-amber-900/10 shadow-sm">
+        <div class="max-w-2xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl animate-float">🎄</span>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-black tracking-wide text-cocoa leading-tight">
+                            12/20 寶寶貝貝約會大冒險
+                        </h1>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="syncStatusText" class="text-[11px] text-cocoaLight font-bold">連線雲端房間中...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <!-- 雲端同步與房間設定按鈕 -->
+                    <button onclick="openSyncModal()" 
+                        class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm active:scale-95 bg-white border border-amber-900/15 text-cocoa hover:bg-amber-50">
+                        <i class="fa-solid fa-cloud text-sky-600"></i>
+                        <span id="headerRoomBadge" class="hidden sm:inline">房間 1220baby</span>
+                        <span class="sm:hidden">同步</span>
+                    </button>
+                    <!-- 模式切換按鈕 -->
+                    <button id="modeToggleBtn" onclick="toggleMysteryMode()" 
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm active:scale-95 bg-pine text-white hover:bg-pine/90">
+                        <i id="modeIcon" class="fa-solid fa-gift"></i>
+                        <span id="modeText">盲盒模式中</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 即時愛心集點進度條 -->
+            <div class="flex items-center gap-3">
+                <div class="flex-1 h-3 bg-amber-100 rounded-full overflow-hidden p-0.5 border border-amber-200/80">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-berry via-rose-500 to-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center gap-1 text-xs font-black text-berry whitespace-nowrap">
+                    <i class="fa-solid fa-heart animate-pulse"></i>
+                    <span id="progressText">0 / 7 關卡</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="max-w-2xl mx-auto px-4 pt-6 space-y-8">
+
+        <!-- 歡迎手帳小卡 -->
+        <section class="relative bg-paper rounded-2xl p-5 border-2 border-dashed border-berry/30 shadow-sm text-center">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-berry/10 text-berry text-xs font-bold mb-2">
+                <span>📅 2026.12.20 (日)</span>
+                <span>•</span>
+                <span>台北浪漫一日遊</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-cocoa mb-2">
+                準備好一起解鎖今天的甜蜜行程了嗎？
+            </h2>
+            <p class="text-xs sm:text-sm text-cocoaLight leading-relaxed max-w-md mx-auto">
+                每抵達一站就一起拆開神秘盲盒、完成專屬小任務並蓋下「心動印章」！集滿 7 個印章即可領取專屬約會通關證書 💌
+            </p>
+            
+            <!-- 快速功能列 -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <button onclick="copyShareRoomUrl()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 transition active:scale-95">
+                    🔗 複製雙人同步連結
+                </button>
+                <button onclick="revealAllStops()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-amber-900/15 text-cocoa hover:bg-amber-50 transition active:scale-95">
+                    👀 全部展開偷看
+                </button>
+                <button onclick="openCertificateModal()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-goldLight border border-gold/40 text-amber-900 hover:bg-amber-100 transition active:scale-95">
+                    🏆 預覽約會通關證書
+                </button>
+                <button onclick="confirmReset()" class="text-xs font-medium px-2.5 py-1.5 rounded-xl text-cocoaLight hover:text-berry transition">
+                    <i class="fa-solid fa-rotate-left"></i> 重置進度
+                </button>
+            </div>
+        </section>
+
+        <!-- 7 站行程卡片容器 -->
+        <div id="itineraryContainer" class="space-y-9">
+            <!-- 由 JavaScript 動態渲染 7 張高質感互動手帳卡片 -->
+        </div>
+
+        <!-- 底部通關召喚卡 -->
+        <section class="bg-gradient-to-br from-pine to-[#1e3f35] text-white rounded-3xl p-6 text-center shadow-polaroid relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 text-7xl opacity-10 rotate-12">🎄</div>
+            <div class="absolute -left-4 -bottom-4 text-6xl opacity-10 -rotate-12">🎁</div>
+            <h3 class="text-lg sm:text-xl font-black mb-1.5">✨ 今日約會終極寶藏 ✨</h3>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mb-4">
+                記錄了我們整天的足跡、泡澡球、金工信物與聖誕悄悄話
+            </p>
+            <button onclick="openCertificateModal()" 
+                class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold to-amber-400 text-cocoa font-black text-sm sm:text-base shadow-lg hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2 mx-auto">
+                <i class="fa-solid fa-award text-lg"></i>
+                <span>開啟「12/20 寶寶貝貝完美約會證書」</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- 底部懸浮提示 Toast -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-cocoa text-cream px-4 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap border border-white/10">
+            <span id="toastIcon">💖</span>
+            <span id="toastMsg">已儲存進度！</span>
+        </div>
+    </div>
+
+    <!-- 自訂確認重置彈窗 (取代原生 confirm) -->
+    <div id="resetModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-berry/20 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-berry/10 text-berry flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-rotate-left"></i>
+            </div>
+            <h3 class="text-lg font-black text-cocoa">要重新開始這趟冒險嗎？</h3>
+            <p class="text-xs text-cocoaLight leading-relaxed">
+                這會清除目前房間內所有的打卡印章、抽籤結果與甜蜜筆記，恢復成剛出發的狀態喔！
+            </p>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-stone-200 text-cocoa font-bold text-sm hover:bg-stone-300 transition">
+                    先不要
+                </button>
+                <button onclick="executeReset()" class="flex-1 py-2.5 rounded-xl bg-berry text-white font-bold text-sm hover:bg-berryDark transition">
+                    確定重置
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 雙人雲端同步設定 Modal -->
+    <div id="syncModal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-200 space-y-4 relative">
+            <button onclick="closeSyncModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-cocoa flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black text-cocoa">☁️ 雙人即時雲端同步設定</h3>
+                    <p class="text-[11px] text-cocoaLight">兩支手機輸入相同房間代碼，進度與紙條自動雙向同步！</p>
+                </div>
+            </div>
+
+            <!-- 目前連線狀態框 -->
+            <div class="bg-white rounded-2xl p-3.5 border border-amber-900/10 space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-cocoaLight">目前同步模式：</span>
+                    <span id="modalSyncEngineLabel" class="font-black text-pine">免費 P2P 雲端同步 (開箱即用)</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-cocoaLight">最後同步時間：</span>
+                    <span id="modalLastSyncTime" class="font-bold text-cocoa">剛剛</span>
+                </div>
+            </div>
+
+            <!-- 房間專屬暗號設定 -->
+            <div class="space-y-1.5">
+                <label class="block text-xs font-black text-cocoa">🔑 專屬情侶房間代碼（暗號）：</label>
+                <div class="flex gap-2">
+                    <input id="roomCodeInput" type="text" placeholder="例如：1220baby" 
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-amber-900/20 text-sm font-bold text-cocoa focus:outline-none focus:border-sky-500">
+                    <button onclick="applySyncSettings()" 
+                        class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-black text-xs hover:bg-sky-700 active:scale-95 transition">
+                        切換房間
+                    </button>
+                </div>
+                <p class="text-[11px] text-cocoaLight">
+                    提示：點下方「複製雙人同步連結」傳給對方，點開就會自動帶入同一個房間代碼！
+                </p>
+            </div>
+
+            <!-- 進階備援：Firebase Realtime Database URL (可選) -->
+            <details class="bg-paper rounded-2xl p-3 border border-amber-900/10 text-xs">
+                <summary class="font-black text-cocoa cursor-pointer select-none">
+                    ⚡ 進階備援：貼上 Firebase URL（可選，毫秒級更穩定）
+                </summary>
+                <div class="mt-2.5 space-y-2">
+                    <p class="text-[11px] text-cocoaLight leading-relaxed">
+                        若預設免費公共節點偶爾延遲，可貼上你們自己的 Firebase Realtime Database 網址（例：<code class="bg-white px-1 rounded">https://xxx.firebaseio.com</code>），留空則維持預設免設定同步。
+                    </p>
+                    <input id="firebaseUrlInput" type="url" placeholder="https://你的專案.firebaseio.com (選填)" 
+                        class="w-full px-3 py-2 rounded-xl bg-white border border-amber-900/20 text-xs focus:outline-none focus:border-pine">
+                    <button onclick="applySyncSettings()" 
+                        class="w-full py-2 rounded-xl bg-pine text-white font-bold text-xs hover:bg-pine/90 transition">
+                        儲存並套用同步設定
+                    </button>
+                </div>
+            </details>
+
+            <!-- 分享連結按鈕 -->
+            <div class="pt-1 flex gap-2">
+                <button onclick="copyShareRoomUrl()" 
+                    class="flex-1 py-3 rounded-xl bg-gradient-to-r from-berry to-rose-500 text-white font-black text-xs sm:text-sm shadow-sm hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>複製雙人專屬同步網址</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 終極通關「12/20 寶寶貝貝約會紀念證書」Modal -->
+    <div id="certificateModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-[#FFFDF9] rounded-3xl max-w-lg w-full my-auto p-5 sm:p-7 shadow-2xl border-4 border-double border-gold relative overflow-hidden">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeCertificateModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-cocoa flex items-center justify-center transition z-20">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- 證書角落裝飾 -->
+            <div class="text-center border-b-2 border-dashed border-amber-900/15 pb-4 mb-4">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-berry text-white text-[11px] font-black tracking-widest mb-1.5">
+                    OFFICIAL DATE CERTIFICATE
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-cocoa tracking-wide">
+                    🎄 12/20 寶寶貝貝約會通關證書 🎄
+                </h2>
+                <p class="text-xs text-cocoaLight mt-1">
+                    完成進度：<span id="certProgressCount" class="font-black text-berry">0 / 7</span> 站 • 今日心動指數：<span id="certHeartScore" class="font-black text-amber-600">100%</span>
+                </p>
+            </div>
+
+            <!-- 證書動態彙整內容 -->
+            <div id="certificateBody" class="space-y-3 text-xs sm:text-sm text-cocoa max-h-[55vh] overflow-y-auto pr-1">
+                <!-- 由 JS 動態生成今日戰利品與回憶摘要 -->
+            </div>
+
+            <!-- 證書底部簽名與操作 -->
+            <div class="mt-5 pt-4 border-t border-amber-900/15 space-y-3">
+                <div class="flex justify-between items-end px-2 text-xs text-cocoaLight font-hand">
+                    <div>
+                        <p>認證人：寶寶 👦🏻</p>
+                        <div class="w-24 border-b border-cocoa/30 mt-3"></div>
+                    </div>
+                    <div class="text-center">
+                        <span class="inline-block px-2.5 py-1 rounded-full border-2 border-berry text-berry font-sans font-black text-[10px] -rotate-6">
+                            幸福認證通過 ♥
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <p>認證人：貝貝 👧🏻</p>
+                        <div class="w-24 border-b border-cocoa/30 mt-3"></div>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button onclick="copyCertificateText()" class="flex-1 py-3 rounded-xl bg-pine text-white font-bold text-xs sm:text-sm hover:bg-pine/90 active:scale-95 transition flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>一鍵複製回憶文字紀念</span>
+                    </button>
+                    <button onclick="closeCertificateModal()" class="px-4 py-3 rounded-xl bg-amber-100 text-cocoa font-bold text-xs sm:text-sm hover:bg-amber-200 transition">
+                        返回行程
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 行程資料庫與預設狀態定義
+        // ==========================================
+        const STOPS_DATA = [
+            {
+                id: 1,
+                time: "09:00~",
+                tag: "第一站 • 晨間驚喜",
+                title: "忠孝復興站：復仇者聯盟宣傳牆",
+                originalNote: "去忠孝復興站看復仇者聯盟宣傳牆，驚訝地哇！一聲",
+                mission: "在宣傳牆前擺出最誇張的「哇！😱」驚訝表情合照一張！",
+                mapQuery: "捷運忠孝復興站",
+                tapeClass: "washi-tape",
+                icon: "🦸‍♂️",
+                widgetType: "wow_rating"
+            },
+            {
+                id: 2,
+                time: "上午時段",
+                tag: "第二站 • 可愛尋寶",
+                title: "西門町：唐吉訶德泡澡球大冒險",
+                originalNote: "西門町唐吉訶德泡澡球大冒險：加絨要挑一顆可愛的回家",
+                mission: "幫加絨挑選一顆最可愛、最療癒的泡澡球帶回家！",
+                mapQuery: "DON DON DONKI 西門店",
+                tapeClass: "washi-tape washi-tape-gold",
+                icon: "🛁",
+                widgetType: "bath_bomb"
+            },
+            {
+                id: 3,
+                time: "11:00",
+                tag: "第三站 • 美味午餐",
+                title: "午餐：金咕 韓式原塊烤肉",
+                originalNote: "午餐金咕 (12/6記得預約)",
+                mission: "大口吃原塊烤肉補充能量，決定今天誰是最佳烤肉手！",
+                mapQuery: "金咕 韓式原塊烤肉",
+                tapeClass: "washi-tape washi-tape-pine",
+                icon: "🥩",
+                widgetType: "bbq_wheel"
+            },
+            {
+                id: 4,
+                time: "12:30~16:00",
+                tag: "第四站 • 浪漫手作",
+                title: "SHIYE 釸葉金工研究室",
+                originalNote: "SHIYE 釸葉金工研究室（狀態：已完成預約 ✨）",
+                mission: "專注打造屬於寶寶貝貝的專屬信物，記得拍下敲敲打打的側拍照！",
+                mapQuery: "SHIYE 釸葉金工研究室",
+                tapeClass: "washi-tape",
+                icon: "💍",
+                widgetType: "metalwork"
+            },
+            {
+                id: 5,
+                time: "17:20",
+                tag: "第五站 • 暖心鍋物",
+                title: "晚餐：雅香石頭火鍋二店",
+                originalNote: "晚餐雅香二店（時間：17:20・狀態：完成 ✨）",
+                mission: "17:20 準時開鍋！一起挑滿整盤最愛的火鍋料，看師傅現場爆香乾魷魚與肉片！",
+                mapQuery: "雅香石頭火鍋 二店",
+                tapeClass: "washi-tape washi-tape-gold",
+                icon: "🍲",
+                widgetType: "hotpot_checklist"
+            },
+            {
+                id: 6,
+                time: "飯後散步",
+                tag: "第六站 • 浪漫燈海",
+                title: "中山－雙連聖誕市集散步",
+                originalNote: "可以去中山-雙連聖誕市集散步",
+                mission: "手牽手穿梭在聖誕燈飾與市集攤位之間，偷偷寫一張聖誕許願紙條給對方！",
+                mapQuery: "心中山線形公園",
+                tapeClass: "washi-tape washi-tape-pine",
+                icon: "🎄",
+                widgetType: "christmas_wish"
+            },
+            {
+                id: 7,
+                time: "20:00 前抵達！",
+                tag: "第七站 • 甜蜜壓軸",
+                title: "Cotta Gelateria 義式冰淇淋",
+                originalNote: "Cotta Gelateria（開到 20:00 ⏰）",
+                mission: "在 20:00 打烊前成功達陣！一人選一種口味，交換吃一口為約會畫下完美句點！",
+                mapQuery: "Cotta Gelateria",
+                tapeClass: "washi-tape",
+                icon: "🍨",
+                widgetType: "gelato_finale"
+            }
+        ];
+
+        const STORAGE_KEY = 'baby_babe_date_2026_1220_v2';
+        const SYNC_CONFIG_KEY = 'baby_babe_sync_config_v1';
+
+        // 讀取網址參數 (?room=xxx) 或本機儲存的房間設定
+        function getInitialSyncConfig() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlRoom = urlParams.get('room');
+            let saved = { roomCode: '1220baby', firebaseUrl: '' };
+            try {
+                const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+                if (raw) saved = { ...saved, ...JSON.parse(raw) };
+            } catch (e) {}
+
+            if (urlRoom && urlRoom.trim()) {
+                saved.roomCode = urlRoom.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+                localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(saved));
+            }
+            return saved;
+        }
+
+        let syncConfig = getInitialSyncConfig();
+        let gunInstance = null;
+        let gunRoomNode = null;
+        let firebasePollTimer = null;
+        let isApplyingRemoteUpdate = false;
+        let lastSyncTimestamp = 0;
+
+        // 預設互動狀態
+        function getDefaultState() {
+            return {
+                updatedAt: 0,
+                mysteryMode: true,
+                revealedIds: [1], // 預設第一站已開啟，其餘可點盲盒解鎖
+                completedIds: [],
+                notes: {},
+                moods: {},
+                // 各站專屬小機關資料
+                wowStars: 5,
+                bathBombName: '',
+                bathBombExcitement: '超級期待 ✨',
+                bbqReserved: false,
+                bbqChef: '',
+                metalworkItem: '',
+                metalworkCraftScore: 95,
+                hotpotItems: ['乾魷魚爆香', '蛋餃'],
+                wishFromBaby: '',
+                wishFromBabe: '',
+                gelatoBaby: '',
+                gelatoBabe: '',
+                overallHeartRate: 100
+            };
+        }
+
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(`${STORAGE_KEY}_${syncConfig.roomCode}`);
+                if (raw) {
+                    return { ...getDefaultState(), ...JSON.parse(raw) };
+                }
+            } catch (e) {
+                console.error('讀取儲存狀態失敗:', e);
+            }
+            return getDefaultState();
+        }
+
+        function saveState(skipCloudPush = false) {
+            try {
+                if (!skipCloudPush) {
+                    appState.updatedAt = Date.now();
+                }
+                localStorage.setItem(`${STORAGE_KEY}_${syncConfig.roomCode}`, JSON.stringify(appState));
+                if (!skipCloudPush) {
+                    pushStateToCloud();
+                }
+            } catch (e) {
+                console.error('儲存狀態失敗:', e);
+            }
+        }
+
+        // ==========================================
+        // 1.5 雙人雲端即時同步核心 (Gun.js P2P + Firebase 備援)
+        // ==========================================
+        function updateSyncStatusUI(status, text) {
+            const dot = document.getElementById('syncStatusDot');
+            const label = document.getElementById('syncStatusText');
+            const badge = document.getElementById('headerRoomBadge');
+            if (badge) badge.textContent = `房間 ${syncConfig.roomCode}`;
+            if (!dot || !label) return;
+
+            label.textContent = text;
+            if (status === 'connected') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-xs';
+            } else if (status === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+            }
+        }
+
+        function markSyncTimeNow() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const el = document.getElementById('modalLastSyncTime');
+            if (el) el.textContent = `${hh}:${mm}:${ss}`;
+        }
+
+        function applyIncomingCloudState(remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            const remoteTime = Number(remoteData.updatedAt || 0);
+            const localTime = Number(appState.updatedAt || 0);
+
+            if (remoteTime > localTime && remoteTime !== lastSyncTimestamp) {
+                lastSyncTimestamp = remoteTime;
+                isApplyingRemoteUpdate = true;
+                appState = { ...getDefaultState(), ...remoteData };
+                saveState(true); // 存入本機但不重複回推
+                renderAll();
+                markSyncTimeNow();
+                isApplyingRemoteUpdate = false;
+                updateSyncStatusUI('connected', `🟢 雙人已同步 · 房間 ${syncConfig.roomCode}`);
+            }
+        }
+
+        function initCloudSync() {
+            if (firebasePollTimer) {
+                clearInterval(firebasePollTimer);
+                firebasePollTimer = null;
+            }
+
+            const cleanRoom = syncConfig.roomCode || '1220baby';
+            const fbUrl = (syncConfig.firebaseUrl || '').trim().replace(/\/+$/, '');
+
+            // 方案 B：若使用者有填寫 Firebase Realtime Database URL
+            if (fbUrl) {
+                updateSyncStatusUI('syncing', `連線 Firebase 房間 ${cleanRoom}...`);
+                const endpoint = `${fbUrl}/baby_babe_dates/${cleanRoom}.json`;
+
+                const fetchFirebase = async () => {
+                    try {
+                        const res = await fetch(endpoint);
+                        if (!res.ok) throw new Error('Firebase 讀取失敗');
+                        const data = await res.json();
+                        if (data) applyIncomingCloudState(data);
+                        updateSyncStatusUI('connected', `🟢 Firebase 同步中 · ${cleanRoom}`);
+                    } catch (err) {
+                        updateSyncStatusUI('offline', `💾 離線暫存中 · ${cleanRoom}`);
+                    }
+                };
+
+                fetchFirebase();
+                firebasePollTimer = setInterval(fetchFirebase, 2500);
+                return;
+            }
+
+            // 方案 A（預設）：使用免費公開 Gun.js P2P 即時同步網路
+            updateSyncStatusUI('syncing', `連線雲端房間 ${cleanRoom}...`);
+            try {
+                if (typeof Gun === 'function') {
+                    gunInstance = Gun({
+                        peers: [
+                            'https://gun-manhattan.herokuapp.com/gun',
+                            'https://peer.wallie.io/gun',
+                            'https://gundb-relay-mlccl.ondigitalocean.app/gun'
+                        ],
+                        localStorage: false
+                    });
+
+                    gunRoomNode = gunInstance.get('baby_babe_date_adventure_2026').get(cleanRoom);
+
+                    // 監聽遠端房間變更
+                    gunRoomNode.on((data) => {
+                        if (data && data.payload) {
+                            try {
+                                const parsed = JSON.parse(data.payload);
+                                applyIncomingCloudState(parsed);
+                            } catch (e) {}
+                        }
+                        updateSyncStatusUI('connected', `🟢 雙人雲端已連線 · ${cleanRoom}`);
+                    });
+
+                    // 首次連線後若本機有較新資料則主動廣播一次
+                    setTimeout(() => {
+                        if (appState.updatedAt > 0) {
+                            pushStateToCloud();
+                        } else {
+                            updateSyncStatusUI('connected', `🟢 雙人雲端已連線 · ${cleanRoom}`);
+                        }
+                    }, 1200);
+                } else {
+                    updateSyncStatusUI('offline', `💾 本機離線暫存中 · ${cleanRoom}`);
+                }
+            } catch (e) {
+                console.warn('雲端初始化異常，切換為離線模式:', e);
+                updateSyncStatusUI('offline', `💾 本機離線暫存中 · ${cleanRoom}`);
+            }
+        }
+
+        function pushStateToCloud() {
+            if (isApplyingRemoteUpdate) return;
+            const cleanRoom = syncConfig.roomCode || '1220baby';
+            const fbUrl = (syncConfig.firebaseUrl || '').trim().replace(/\/+$/, '');
+            lastSyncTimestamp = appState.updatedAt;
+            markSyncTimeNow();
+
+            if (fbUrl) {
+                const endpoint = `${fbUrl}/baby_babe_dates/${cleanRoom}.json`;
+                fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appState)
+                })
+                .then(() => updateSyncStatusUI('connected', `🟢 Firebase 已同步 · ${cleanRoom}`))
+                .catch(() => updateSyncStatusUI('offline', `💾 網路不穩，已本機暫存`));
+                return;
+            }
+
+            if (gunRoomNode) {
+                try {
+                    gunRoomNode.put({
+                        payload: JSON.stringify(appState),
+                        updatedAt: appState.updatedAt
+                    });
+                    updateSyncStatusUI('connected', `🟢 雙人雲端已同步 · ${cleanRoom}`);
+                } catch (e) {
+                    updateSyncStatusUI('offline', `💾 網路不穩，已本機暫存`);
+                }
+            }
+        }
+
+        // ==========================================
+        // 2. 輔助提示與特效工具
+        // ==========================================
+        let toastTimer = null;
+        function showToast(msg, icon = '💖') {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 2400);
+        }
+
+        function fireCelebration(isGrandFinale = false) {
+            if (typeof confetti !== 'function') return;
+            if (isGrandFinale) {
+                const duration = 2200;
+                const end = Date.now() + duration;
+                (function frame() {
+                    confetti({
+                        particleCount: 6,
+                        angle: 60,
+                        spread: 65,
+                        origin: { x: 0 },
+                        colors: ['#D94E5A', '#EAB308', '#2D5A4C', '#FF8FA3']
+                    });
+                    confetti({
+                        particleCount: 6,
+                        angle: 120,
+                        spread: 65,
+                        origin: { x: 1 },
+                        colors: ['#D94E5A', '#EAB308', '#2D5A4C', '#FF8FA3']
+                    });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                }());
+            } else {
+                confetti({
+                    particleCount: 45,
+                    spread: 70,
+                    origin: { y: 0.7 },
+                    colors: ['#D94E5A', '#EAB308', '#2D5A4C', '#FDA4AF']
+                });
+            }
+        }
+
+        // ==========================================
+        // 3. 模式切換與進度更新
+        // ==========================================
+        function toggleMysteryMode() {
+            appState.mysteryMode = !appState.mysteryMode;
+            saveState();
+            renderAll();
+            showToast(
+                appState.mysteryMode ? '已切換為「神秘盲盒驚喜模式」🎁' : '已切換為「完整行程一覽模式」📋',
+                appState.mysteryMode ? '🎁' : '📋'
+            );
+        }
+
+        function revealAllStops() {
+            appState.mysteryMode = false;
+            appState.revealedIds = STOPS_DATA.map(s => s.id);
+            saveState();
+            renderAll();
+            showToast('所有約會行程都展開囉！✨', '👀');
+        }
+
+        function revealStop(id) {
+            if (!appState.revealedIds.includes(id)) {
+                appState.revealedIds.push(id);
+                saveState();
+                renderAll();
+                fireCelebration(false);
+                showToast(`成功解鎖第 ${id} 站驚喜！🎉`, '🎁');
+            }
+        }
+
+        function toggleCompleteStop(id) {
+            const idx = appState.completedIds.indexOf(id);
+            if (idx === -1) {
+                appState.completedIds.push(id);
+                // 自動解鎖下一站，讓盲盒體驗更順暢
+                if (id < 7 && !appState.revealedIds.includes(id + 1)) {
+                    appState.revealedIds.push(id + 1);
+                }
+                saveState();
+                renderAll();
+
+                if (appState.completedIds.length === 7) {
+                    fireCelebration(true);
+                    showToast('太棒了！7 站約會全部通關！🏆', '🎊');
+                    setTimeout(() => openCertificateModal(), 900);
+                } else {
+                    fireCelebration(false);
+                    showToast(`第 ${id} 站打卡蓋章完成！下一站已解鎖 💖`, '💖');
+                }
+            } else {
+                appState.completedIds.splice(idx, 1);
+                saveState();
+                renderAll();
+                showToast(`已取消第 ${id} 站印章`, '↩️');
+            }
+        }
+
+        function updateHeaderUI() {
+            const completedCount = appState.completedIds.length;
+            const percent = Math.round((completedCount / STOPS_DATA.length) * 100);
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressText').textContent = `${completedCount} / 7 關卡`;
+
+            const modeBtn = document.getElementById('modeToggleBtn');
+            const modeIcon = document.getElementById('modeIcon');
+            const modeText = document.getElementById('modeText');
+            if (appState.mysteryMode) {
+                modeBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm active:scale-95 bg-pine text-white hover:bg-pine/90";
+                modeIcon.className = "fa-solid fa-gift";
+                modeText.textContent = "盲盒模式中";
+            } else {
+                modeBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm active:scale-95 bg-amber-100 text-cocoa border border-amber-300 hover:bg-amber-200";
+                modeIcon.className = "fa-solid fa-list-check";
+                modeText.textContent = "全部展開中";
+            }
+        }
+
+        // ==========================================
+        // 4. 各站專屬互動小機關 HTML 生成器
+        // ==========================================
+        function renderSpecialWidget(stop) {
+            switch (stop.widgetType) {
+                case 'wow_rating': {
+                    const comments = {
+                        1: '太含蓄啦～再張大嘴巴一點！🤭',
+                        2: '有點驚訝，但還可以更浮誇！😮',
+                        3: '不錯喔！路人有注意到你們了 😆',
+                        4: '奧斯卡級驚訝演技！超可愛 🤩',
+                        5: '滿分！連鋼鐵人都被你們的「哇！」嚇到了 😱✨'
+                    };
+                    let starsHtml = '';
+                    for (let i = 1; i <= 5; i++) {
+                        const active = i <= appState.wowStars;
+                        starsHtml += `
+                            <button onclick="setWowStars(${i})" class="text-2xl transition-transform active:scale-125 ${active ? 'text-gold drop-shadow-xs' : 'text-stone-300'}">
+                                ★
+                            </button>
+                        `;
+                    }
+                    return `
+                        <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-amber-900">😱 驚訝「哇！」演技分貝挑戰</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold/20 text-amber-900">${appState.wowStars} 顆星</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-2 py-1">
+                                ${starsHtml}
+                            </div>
+                            <p class="text-center text-xs font-bold text-berry">${comments[appState.wowStars]}</p>
+                        </div>
+                    `;
+                }
+
+                case 'bath_bomb': {
+                    const moods = ['超級期待 ✨', '香香療癒 🫧', '可愛爆擊 🥰', '捨不得用 🥹'];
+                    return `
+                        <div class="bg-sky-50/80 border border-sky-200/80 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="text-xs font-black text-sky-900 flex items-center justify-between">
+                                <span>🛁 加絨的泡澡球挑選紀錄</span>
+                                <span class="text-[11px] font-medium text-sky-700">戰利品登錄</span>
+                            </div>
+                            <input type="text" value="${escapeHtml(appState.bathBombName)}" 
+                                onchange="updateField('bathBombName', this.value)"
+                                placeholder="輸入今天幫加絨挑到的泡澡球款式..." 
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 text-xs sm:text-sm focus:outline-none focus:border-sky-400">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${moods.map(m => `
+                                    <button onclick="updateField('bathBombExcitement', '${m}', true)" 
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${appState.bathBombExcitement === m ? 'bg-sky-600 text-white shadow-xs' : 'bg-white text-sky-800 border border-sky-200'}">
+                                        ${m}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                case 'bbq_wheel': {
+                    return `
+                        <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-3.5 space-y-3">
+                            <!-- 12/6 預約提醒切換 -->
+                            <div class="flex items-center justify-between bg-white/90 px-3 py-2 rounded-xl border border-rose-200/70">
+                                <span class="text-xs font-bold ${appState.bbqReserved ? 'text-pine' : 'text-berry'}">
+                                    ${appState.bbqReserved ? '✅ 12/6 訂位已確認完成！' : '⚠️ 提醒：12/6 記得預約金咕！'}
+                                </span>
+                                <button onclick="toggleBbqReserved()" 
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-black transition active:scale-95 ${appState.bbqReserved ? 'bg-pine text-white' : 'bg-berry text-white'}">
+                                    ${appState.bbqReserved ? '已訂位' : '點我確認'}
+                                </button>
+                            </div>
+
+                            <!-- 誰負責烤肉抽籤機 -->
+                            <div class="text-center space-y-2 pt-1">
+                                <p class="text-xs font-black text-cocoa">🥩 命運抽籤：今天這頓誰負責烤肉？</p>
+                                <div id="bbqResultBox" class="py-2 px-3 rounded-xl bg-white border-2 border-dashed border-berry/40 text-sm font-black text-berry">
+                                    ${appState.bbqChef ? `🎉 命運決定：${appState.bbqChef}` : '點擊下方按鈕抽出今日烤肉擔當！'}
+                                </div>
+                                <button id="spinBbqBtn" onclick="spinBbqChef()" 
+                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-berry to-rose-500 text-white text-xs font-black shadow-sm hover:brightness-105 active:scale-95 transition">
+                                    🎲 轉動烤肉命運輪盤
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                case 'metalwork': {
+                    return `
+                        <div class="bg-amber-50/90 border border-amber-300/60 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-amber-900">💍 專屬金工信物紀錄</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pine/10 text-pine">✨ 已完成預約</span>
+                            </div>
+                            <input type="text" value="${escapeHtml(appState.metalworkItem)}" 
+                                onchange="updateField('metalworkItem', this.value)"
+                                placeholder="今天做了什麼飾品？（例：純銀對戒 / 手環）" 
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:border-amber-400">
+                            <div class="space-y-1 pt-1">
+                                <div class="flex justify-between text-[11px] font-bold text-cocoaLight">
+                                    <span>🔨 匠人專注度 & 成品滿意度</span>
+                                    <span class="text-berry font-black">${appState.metalworkCraftScore} 分</span>
+                                </div>
+                                <input type="range" min="80" max="100" value="${appState.metalworkCraftScore}" 
+                                    oninput="updateCraftScore(this.value)" class="w-full">
+                            </div>
+                        </div>
+                    `;
+                }
+
+                case 'hotpot_checklist': {
+                    const ingredients = ['乾魷魚爆香', '蛋餃', '芋頭', '排骨酥', '沙茶醬特調秘方', '花枝漿'];
+                    return `
+                        <div class="bg-orange-50/85 border border-orange-200/80 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-black text-orange-950">🍲 雅香二店必拿食材勾選清單</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pine/15 text-pine">✨ 17:20 行程已確認</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                                ${ingredients.map(item => {
+                                    const checked = appState.hotpotItems.includes(item);
+                                    return `
+                                        <button onclick="toggleHotpotItem('${item}')" 
+                                            class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition active:scale-95 ${checked ? 'bg-orange-600 text-white border-orange-600 shadow-xs' : 'bg-white text-cocoa border-orange-200 hover:bg-orange-100/50'}">
+                                            <i class="fa-solid ${checked ? 'fa-square-check' : 'fa-square'} opacity-80"></i>
+                                            <span class="truncate">${item}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                case 'christmas_wish': {
+                    return `
+                        <div class="bg-pineLight/80 border border-pine/25 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-pine">🎄 聖誕許願小紙條（寫給對方）</span>
+                                <span class="text-[11px] font-bold text-pine/80">封存進通關證書 💌</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-cocoaLight mb-1">👦🏻 寶寶寫給貝貝的小願望：</label>
+                                    <input type="text" value="${escapeHtml(appState.wishFromBaby)}" 
+                                        onchange="updateField('wishFromBaby', this.value)"
+                                        placeholder="在聖誕燈海下想對貝貝說..." 
+                                        class="w-full px-3 py-2 rounded-xl bg-white border border-pine/20 text-xs sm:text-sm focus:outline-none focus:border-pine">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-cocoaLight mb-1">👧🏻 貝貝寫給寶寶的小願望：</label>
+                                    <input type="text" value="${escapeHtml(appState.wishFromBabe)}" 
+                                        onchange="updateField('wishFromBabe', this.value)"
+                                        placeholder="在聖誕燈海下想對寶寶說..." 
+                                        class="w-full px-3 py-2 rounded-xl bg-white border border-pine/20 text-xs sm:text-sm focus:outline-none focus:border-pine">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                case 'gelato_finale': {
+                    return `
+                        <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 bg-berry/10 px-2.5 py-1.5 rounded-xl">
+                                <span class="text-xs font-black text-berry">⏰ 緊急提醒：營業只到 20:00！</span>
+                                <span class="text-[11px] font-bold text-berryDark">市集別逛過頭囉！</span>
+                            </div>
+                            <p class="text-xs font-black text-cocoa">🍨 一人選一球交換吃紀錄：</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input type="text" value="${escapeHtml(appState.gelatoBaby)}" 
+                                    onchange="updateField('gelatoBaby', this.value)"
+                                    placeholder="👦🏻 寶寶選的口味..." 
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm focus:outline-none focus:border-berry">
+                                <input type="text" value="${escapeHtml(appState.gelatoBabe)}" 
+                                    onchange="updateField('gelatoBabe', this.value)"
+                                    placeholder="👧🏻 貝貝選的口味..." 
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm focus:outline-none focus:border-berry">
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // ==========================================
+        // 5. 小機關互動事件處理函式
+        // ==========================================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;")
+                      .replace(/'/g, "&#039;");
+        }
+
+        function updateField(key, value, shouldRender = false) {
+            appState[key] = value;
+            saveState();
+            if (shouldRender) renderAll();
+            showToast('已悄悄幫你們記下來囉 ✍️', '✨');
+        }
+
+        function setWowStars(stars) {
+            appState.wowStars = stars;
+            saveState();
+            renderAll();
+        }
+
+        function toggleBbqReserved() {
+            appState.bbqReserved = !appState.bbqReserved;
+            saveState();
+            renderAll();
+            showToast(appState.bbqReserved ? '太棒了！金咕訂位已確認 ✅' : '已切回提醒狀態 ⚠️', '🥩');
+        }
+
+        function spinBbqChef() {
+            const btn = document.getElementById('spinBbqBtn');
+            const box = document.getElementById('bbqResultBox');
+            if (!btn || !box) return;
+
+            const options = [
+                '👦🏻 寶寶大廚親自掌廚！（貝貝負責張嘴吃）',
+                '👧🏻 貝貝主廚帥氣開烤！（寶寶負責拍手稱讚）',
+                '🧑‍🍳 呼叫店員歐巴桌邊代烤服務！',
+                '✌️ 剪刀石頭布！輸的人烤第一輪～',
+                '💑 兩人一人夾一邊，同心協力一起烤！'
+            ];
+
+            btn.disabled = true;
+            box.classList.add('spinning');
+            let count = 0;
+            const interval = setInterval(() => {
+                box.textContent = options[count % options.length];
+                count++;
+                if (count > 12) {
+                    clearInterval(interval);
+                    box.classList.remove('spinning');
+                    const finalChoice = options[Math.floor(Math.random() * options.length)];
+                    appState.bbqChef = finalChoice;
+                    saveState();
+                    box.textContent = `🎉 命運決定：${finalChoice}`;
+                    btn.disabled = false;
+                    fireCelebration(false);
+                }
+            }, 80);
+        }
+
+        function updateCraftScore(val) {
+            appState.metalworkCraftScore = val;
+            saveState();
+            renderAll();
+        }
+
+        function toggleHotpotItem(item) {
+            const idx = appState.hotpotItems.indexOf(item);
+            if (idx === -1) {
+                appState.hotpotItems.push(item);
+            } else {
+                appState.hotpotItems.splice(idx, 1);
+            }
+            saveState();
+            renderAll();
+        }
+
+        function updateNote(id, text) {
+            appState.notes[id] = text;
+            saveState();
+        }
+
+        function setMood(id, emoji) {
+            appState.moods[id] = emoji;
+            saveState();
+            renderAll();
+            showToast(`心情貼圖已貼上 ${emoji}`, emoji);
+        }
+
+        // ==========================================
+        // 6. 主畫面渲染引擎
+        // ==========================================
+        function renderAll() {
+            updateHeaderUI();
+            const container = document.getElementById('itineraryContainer');
+            const moodList = ['🥰', '🤤', '🤣', '🤩', '🥹'];
+
+            container.innerHTML = STOPS_DATA.map((stop, index) => {
+                const isRevealed = !appState.mysteryMode || appState.revealedIds.includes(stop.id);
+                const isCompleted = appState.completedIds.includes(stop.id);
+                const noteText = appState.notes[stop.id] || '';
+                const currentMood = appState.moods[stop.id] || '';
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.mapQuery)}`;
+
+                // 如果處於盲盒模式且尚未解鎖
+                if (!isRevealed) {
+                    return `
+                        <article class="relative pt-3">
+                            <div class="${stop.tapeClass}"></div>
+                            <div onclick="revealStop(${stop.id})" 
+                                class="mystery-cover rounded-3xl p-6 sm:p-8 text-white shadow-polaroid cursor-pointer active:scale-[0.98] border-2 border-gold/40 text-center space-y-3 relative overflow-hidden group">
+                                <div class="absolute top-3 right-4 text-xs font-hand text-gold/80">STOP #0${stop.id}</div>
+                                <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-xs flex items-center justify-center mx-auto text-3xl shadow-inner group-hover:scale-110 transition-transform">
+                                    🎁
+                                </div>
+                                <div class="space-y-1">
+                                    <span class="inline-block px-3 py-0.5 rounded-full bg-gold/20 text-gold text-xs font-black">
+                                        ⏰ ${stop.time} • 神秘驚喜站點
+                                    </span>
+                                    <h3 class="text-lg sm:text-xl font-black tracking-wide">
+                                        第 ${stop.id} 站約會盲盒尚未開啟
+                                    </h3>
+                                    <p class="text-xs text-emerald-100/80">
+                                        抵達時間或完成上一站後，一起點擊拆開驚喜！
+                                    </p>
+                                </div>
+                                <div class="pt-2">
+                                    <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-cocoa font-black text-xs sm:text-sm shadow-md group-hover:bg-amber-300 transition">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <span>點擊拆開第 ${stop.id} 站盲盒</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                // 已解鎖的拍立得手帳卡片
+                return `
+                    <article class="relative pt-3 transition-all duration-300">
+                        <!-- 頂部紙膠帶 -->
+                        <div class="${stop.tapeClass}"></div>
+
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-polaroid border ${isCompleted ? 'border-berry/40 bg-rose-50/10' : 'border-amber-900/10'} relative overflow-hidden">
+                            
+                            <!-- 完成印章浮水印 -->
+                            ${isCompleted ? `
+                                <div class="stamp-badge absolute top-4 right-4 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm pointer-events-none z-20 shadow-xs">
+                                    💖 心動打卡完成！
+                                </div>
+                            ` : ''}
+
+                            <!-- 卡片頂部時間與編號 -->
+                            <div class="flex flex-wrap items-center gap-2 mb-2.5 pr-24">
+                                <span class="px-2.5 py-1 rounded-lg bg-berry text-white text-xs font-black tracking-wide shadow-2xs">
+                                    ⏰ ${stop.time}
+                                </span>
+                                <span class="text-xs font-bold text-cocoaLight">
+                                    ${stop.tag}
+                                </span>
+                            </div>
+
+                            <!-- 站點主標題與導航按鈕 -->
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg sm:text-xl font-black text-cocoa leading-snug flex items-center gap-2">
+                                    <span class="text-2xl">${stop.icon}</span>
+                                    <span>${stop.title}</span>
+                                </h3>
+                            </div>
+
+                            <!-- 原本表格備註與導航快捷列 -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-paper rounded-2xl px-3.5 py-2.5 mb-4 border border-amber-900/10">
+                                <p class="text-xs text-cocoaLight font-medium">
+                                    <span class="font-bold text-cocoa">📝 行程筆記：</span>${stop.originalNote}
+                                </p>
+                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" 
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-pine/30 text-pine font-bold text-xs hover:bg-pine hover:text-white transition shrink-0 shadow-2xs">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>Google 導航</span>
+                                </a>
+                            </div>
+
+                            <!-- 情侶互動小任務框 -->
+                            <div class="mb-4 pl-3 border-l-4 border-gold">
+                                <div class="text-[11px] font-black text-amber-700 uppercase tracking-wider mb-0.5">
+                                    ✨ 寶寶貝貝專屬任務
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-cocoa leading-relaxed">
+                                    ${stop.mission}
+                                </p>
+                            </div>
+
+                            <!-- 該站專屬互動小機關 -->
+                            <div class="mb-4">
+                                ${renderSpecialWidget(stop)}
+                            </div>
+
+                            <!-- 甜蜜回憶小筆記 & 心情貼圖 -->
+                            <div class="bg-cream rounded-2xl p-3 border border-amber-900/10 mb-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold text-cocoaLight">💌 寫下這站的甜蜜回憶 / 備註：</span>
+                                    <div class="flex items-center gap-1">
+                                        ${moodList.map(emoji => `
+                                            <button onclick="setMood(${stop.id}, '${emoji}')" 
+                                                class="w-6 h-6 rounded-full text-sm flex items-center justify-center transition ${currentMood === emoji ? 'bg-gold/30 scale-115 ring-1 ring-gold' : 'opacity-60 hover:opacity-100'}">
+                                                ${emoji}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <input type="text" value="${escapeHtml(noteText)}" 
+                                    onchange="updateNote(${stop.id}, this.value)"
+                                    placeholder="在這裡輸入你們的小故事或搞笑瞬間..." 
+                                    class="w-full bg-white px-3 py-2 rounded-xl border border-amber-900/10 text-xs focus:outline-none focus:border-berry">
+                            </div>
+
+                            <!-- 底部蓋章按鈕 -->
+                            <button onclick="toggleCompleteStop(${stop.id})" 
+                                class="w-full py-3.5 rounded-2xl font-black text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-sm ${
+                                    isCompleted 
+                                    ? 'bg-pineLight text-pine border-2 border-pine/30 hover:bg-pine/15' 
+                                    : 'bg-gradient-to-r from-berry to-berryDark text-white hover:brightness-105 shadow-berry/20 shadow-md'
+                                }">
+                                ${isCompleted 
+                                    ? '<i class="fa-solid fa-circle-check text-base"></i><span>已完成此站打卡（點擊可取消）</span>' 
+                                    : '<i class="fa-solid fa-heart text-base"></i><span>完成這一站 💖 蓋下心動印章</span>'
+                                }
+                            </button>
+
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 7. 通關證書與重置 Modal 控制
+        // ==========================================
+        function openCertificateModal() {
+            const modal = document.getElementById('certificateModal');
+            const body = document.getElementById('certificateBody');
+            const completedCount = appState.completedIds.length;
+            const heartPercent = Math.min(100, Math.round((completedCount / 7) * 100));
+
+            document.getElementById('certProgressCount').textContent = `${completedCount} / 7`;
+            document.getElementById('certHeartScore').textContent = completedCount === 7 ? '∞ 無限心動！' : `${heartPercent}%`;
+
+            // 動態生成今日戰利品與回憶摘要
+            const summaryItems = [
+                {
+                    icon: '😱',
+                    label: '忠孝復興復仇者聯盟驚訝指數',
+                    value: `${'★'.repeat(appState.wowStars)} (${appState.wowStars}/5 顆星)`
+                },
+                {
+                    icon: '🛁',
+                    label: '加絨的西門町唐吉訶德泡澡球',
+                    value: appState.bathBombName ? `${appState.bathBombName}（${appState.bathBombExcitement}）` : `尚未填寫款式（${appState.bathBombExcitement}）`
+                },
+                {
+                    icon: '🥩',
+                    label: '金咕韓式烤肉今日主廚',
+                    value: appState.bbqChef || '兩人一起幸福享用！'
+                },
+                {
+                    icon: '💍',
+                    label: 'SHIYE 釸葉金工專屬信物',
+                    value: appState.metalworkItem ? `${appState.metalworkItem}（匠人滿意度 ${appState.metalworkCraftScore} 分）` : `專屬手作紀念（滿意度 ${appState.metalworkCraftScore} 分）`
+                },
+                {
+                    icon: '🍲',
+                    label: '雅香石頭火鍋二店（17:20）必點戰利品',
+                    value: appState.hotpotItems.length > 0 ? appState.hotpotItems.join('、') : '暖呼呼石頭火鍋大餐'
+                },
+                {
+                    icon: '🎄',
+                    label: '中山-雙連聖誕市集許願紙條',
+                    value: `👦🏻 寶寶：「${appState.wishFromBaby || '希望每天都跟貝貝一樣開心！'}」<br>👧🏻 貝貝：「${appState.wishFromBabe || '希望跟寶寶一起去更多地方！'}」`
+                },
+                {
+                    icon: '🍨',
+                    label: 'Cotta Gelateria 壓軸冰淇淋口味',
+                    value: `👦🏻 寶寶選：${appState.gelatoBaby || '神秘甜蜜口味'} ｜ 👧🏻 貝貝選：${appState.gelatoBabe || '幸福滿分口味'}`
+                }
+            ];
+
+            // 收集各站額外寫的筆記
+            const customNotes = STOPS_DATA
+                .filter(s => appState.notes[s.id] && appState.notes[s.id].trim() !== '')
+                .map(s => `<li class="text-xs text-cocoa">• <span class="font-bold">${s.title}</span>：${escapeHtml(appState.notes[s.id])} ${appState.moods[s.id] || ''}</li>`)
+                .join('');
+
+            body.innerHTML = `
+                <div class="space-y-2.5">
+                    ${summaryItems.map(item => `
+                        <div class="bg-paper rounded-2xl p-3 border border-amber-900/10 flex items-start gap-2.5">
+                            <span class="text-lg leading-none mt-0.5">${item.icon}</span>
+                            <div class="flex-1">
+                                <div class="text-[11px] font-bold text-cocoaLight">${item.label}</div>
+                                <div class="text-xs sm:text-sm font-black text-cocoa mt-0.5 leading-snug">${item.value}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    ${customNotes ? `
+                        <div class="bg-rose-50/70 rounded-2xl p-3 border border-berry/20">
+                            <div class="text-[11px] font-black text-berry mb-1">💌 沿途寫下的甜蜜小筆記：</div>
+                            <ul class="space-y-1">${customNotes}</ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertificateModal() {
+            const modal = document.getElementById('certificateModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyCertificateText() {
+            const completedCount = appState.completedIds.length;
+            const lines = [
+                `🎄✨ 12/20 寶寶貝貝約會大冒險・完美通關紀念 ✨🎄`,
+                `完成進度：${completedCount} / 7 站`,
+                `--------------------------------`,
+                `😱 復仇者聯盟驚訝演技：${appState.wowStars} 顆星`,
+                `🛁 加絨的泡澡球：${appState.bathBombName || '可愛泡澡球'} (${appState.bathBombExcitement})`,
+                `🥩 金咕烤肉掌廚：${appState.bbqChef || '一起幸福吃肉'}`,
+                `💍 SHIYE 金工信物：${appState.metalworkItem || '專屬手作飾品'} (${appState.metalworkCraftScore}分)`,
+                `🍲 雅香二店(17:20)必吃：${appState.hotpotItems.join('、') || '暖心火鍋'}`,
+                `🎄 聖誕市集許願：`,
+                `   👦🏻 寶寶：${appState.wishFromBaby || '每天都跟貝貝甜蜜蜜'}`,
+                `   👧🏻 貝貝：${appState.wishFromBabe || '跟寶寶一起創造更多回憶'}`,
+                `🍨 Cotta Gelateria 冰淇淋：寶寶(${appState.gelatoBaby || '超好吃'}) & 貝貝(${appState.gelatoBabe || '超幸福'})`,
+                `--------------------------------`,
+                `💖 認證人：寶寶 & 貝貝 (2026.12.20)`
+            ];
+
+            const fullText = lines.join('\n');
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = fullText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製整天的甜蜜回憶文字！快貼到聊天室吧 💌', '📋');
+            } catch (err) {
+                showToast('複製失敗，請手動截圖保存喔！', '⚠️');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function confirmReset() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeReset() {
+            localStorage.removeItem(`${STORAGE_KEY}_${syncConfig.roomCode}`);
+            appState = getDefaultState();
+            appState.updatedAt = Date.now();
+            saveState(false); // 同步重置狀態給另一半
+            closeResetModal();
+            renderAll();
+            showToast('已重置房間內所有進度，準備重新出發！🎄', '✨');
+        }
+
+        // ==========================================
+        // 8. 雲端同步 Modal 與分享連結控制
+        // ==========================================
+        function openSyncModal() {
+            const modal = document.getElementById('syncModal');
+            document.getElementById('roomCodeInput').value = syncConfig.roomCode || '1220baby';
+            document.getElementById('firebaseUrlInput').value = syncConfig.firebaseUrl || '';
+            document.getElementById('modalSyncEngineLabel').textContent = syncConfig.firebaseUrl
+                ? '⚡ Firebase 專屬資料庫同步'
+                : '☁️ 免費 P2P 雲端同步 (開箱即用)';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSyncModal() {
+            const modal = document.getElementById('syncModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function applySyncSettings() {
+            const rawRoom = document.getElementById('roomCodeInput').value.trim();
+            const rawFb = document.getElementById('firebaseUrlInput').value.trim();
+            const cleanRoom = rawRoom.replace(/[^a-zA-Z0-9_-]/g, '') || '1220baby';
+
+            syncConfig = {
+                roomCode: cleanRoom,
+                firebaseUrl: rawFb
+            };
+            localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+
+            // 更新網址列參數但不重新整理頁面
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set('room', cleanRoom);
+            window.history.replaceState({}, '', newUrl.toString());
+
+            appState = loadState();
+            renderAll();
+            initCloudSync();
+            closeSyncModal();
+            showToast(`已切換至同步房間「${cleanRoom}」☁️`, '🔗');
+        }
+
+        function copyShareRoomUrl() {
+            const shareUrl = new URL(window.location.href);
+            shareUrl.searchParams.set('room', syncConfig.roomCode || '1220baby');
+            const finalUrl = shareUrl.toString();
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = finalUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製雙人同步網址！快傳到 LINE 給對方吧 💌', '🔗');
+            } catch (e) {
+                showToast('複製失敗，請直接複製瀏覽器上方網址喔！', '⚠️');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 頁面載入後初始化渲染與雙人雲端同步
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            initCloudSync();
+        });
+    </script>
+</body>
+</html>
