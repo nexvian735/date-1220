@@ -396,7 +396,7 @@
             <div class="mt-5 pt-4 border-t border-amber-900/15 space-y-3">
                 <div class="flex justify-between items-end px-2 text-xs text-cocoaLight font-hand">
                     <div>
-                        <p>認證人：寶寶 👦🏻</p>
+                        <p>認證人：寶寶 👧🏻</p>
                         <div class="w-24 border-b border-cocoa/30 mt-3"></div>
                     </div>
                     <div class="text-center">
@@ -405,7 +405,7 @@
                         </span>
                     </div>
                     <div class="text-right">
-                        <p>認證人：貝貝 👧🏻</p>
+                        <p>認證人：貝貝 👦🏻</p>
                         <div class="w-24 border-b border-cocoa/30 mt-3"></div>
                     </div>
                 </div>
@@ -425,15 +425,15 @@
 
     <script>
         // ==========================================
-        // 1. 行程資料庫與預設狀態定義
+        // 1. 行程資料庫與預設狀態定義（已同步最新行程表）
         // ==========================================
         const STOPS_DATA = [
             {
                 id: 1,
-                time: "09:00~",
+                time: "9:00~",
                 tag: "第一站 • 晨間驚喜",
                 title: "忠孝復興站：復仇者聯盟宣傳牆",
-                originalNote: "去忠孝復興站看復仇者聯盟宣傳牆，驚訝地哇！一聲",
+                originalNote: "去忠孝復興站看復仇者聯盟宣傳牆，驚訝地哇!一聲",
                 mission: "在宣傳牆前擺出最誇張的「哇！😱」驚訝表情合照一張！",
                 mapQuery: "捷運忠孝復興站",
                 tapeClass: "washi-tape",
@@ -442,10 +442,10 @@
             },
             {
                 id: 2,
-                time: "上午時段",
+                time: "上午尋寶",
                 tag: "第二站 • 可愛尋寶",
                 title: "西門町：唐吉訶德泡澡球大冒險",
-                originalNote: "西門町唐吉訶德泡澡球大冒險：加絨要挑一顆可愛的回家",
+                originalNote: "西門町唐吉訶德泡澡球大冒險:加絨要挑一顆可愛的回家",
                 mission: "幫加絨挑選一顆最可愛、最療癒的泡澡球帶回家！",
                 mapQuery: "DON DON DONKI 西門店",
                 tapeClass: "washi-tape washi-tape-gold",
@@ -456,20 +456,20 @@
                 id: 3,
                 time: "11:00",
                 tag: "第三站 • 美味午餐",
-                title: "午餐：金咕 韓式原塊烤肉",
-                originalNote: "午餐金咕 (12/6記得預約)",
-                mission: "大口吃原塊烤肉補充能量，決定今天誰是最佳烤肉手！",
-                mapQuery: "金咕 韓式原塊烤肉",
+                title: "午餐：JAI宅 義大利麵 西門店",
+                originalNote: "午餐JAI宅 義大利麵 西門店（狀態：未預約 ⚠️）",
+                mission: "11:00 準時抵達西門 JAI宅，一起挑最想吃的義式料理與飲品！",
+                mapQuery: "JAI宅 西門店",
                 tapeClass: "washi-tape washi-tape-pine",
-                icon: "🥩",
-                widgetType: "bbq_wheel"
+                icon: "🍝",
+                widgetType: "jai_pasta"
             },
             {
                 id: 4,
-                time: "12:30~16:00",
+                time: "13:30~16:00",
                 tag: "第四站 • 浪漫手作",
                 title: "SHIYE 釸葉金工研究室",
-                originalNote: "SHIYE 釸葉金工研究室（狀態：已完成預約 ✨）",
+                originalNote: "SHIYE 釸葉金工研究室（13:30~16:00・狀態：完成 ✨）",
                 mission: "專注打造屬於寶寶貝貝的專屬信物，記得拍下敲敲打打的側拍照！",
                 mapQuery: "SHIYE 釸葉金工研究室",
                 tapeClass: "washi-tape",
@@ -478,15 +478,15 @@
             },
             {
                 id: 5,
-                time: "17:20",
-                tag: "第五站 • 暖心鍋物",
-                title: "晚餐：雅香石頭火鍋二店",
-                originalNote: "晚餐雅香二店（時間：17:20・狀態：完成 ✨）",
-                mission: "17:20 準時開鍋！一起挑滿整盤最愛的火鍋料，看師傅現場爆香乾魷魚與肉片！",
-                mapQuery: "雅香石頭火鍋 二店",
+                time: "17:30",
+                tag: "第五站 • 韓式烤肉",
+                title: "晚餐：三角三韓國烤肉",
+                originalNote: "晚餐三角三韓國烤肉（17:30・狀態：完成 ✨）",
+                mission: "17:30 開吃三角三韓國烤肉！包生菜大口吃肉，決定今天誰是最佳烤肉手！",
+                mapQuery: "三角三韓國烤肉",
                 tapeClass: "washi-tape washi-tape-gold",
-                icon: "🍲",
-                widgetType: "hotpot_checklist"
+                icon: "🥩",
+                widgetType: "bbq_wheel"
             },
             {
                 id: 6,
@@ -502,7 +502,7 @@
             },
             {
                 id: 7,
-                time: "20:00 前抵達！",
+                time: "開到 20:00",
                 tag: "第七站 • 甜蜜壓軸",
                 title: "Cotta Gelateria 義式冰淇淋",
                 originalNote: "Cotta Gelateria（開到 20:00 ⏰）",
@@ -514,7 +514,7 @@
             }
         ];
 
-        const STORAGE_KEY = 'baby_babe_date_2026_1220_v2';
+        const STORAGE_KEY = 'baby_babe_date_2026_1220_v3';
         const SYNC_CONFIG_KEY = 'baby_babe_sync_config_v1';
 
         // 讀取網址參數 (?room=xxx) 或本機儲存的房間設定
@@ -541,12 +541,12 @@
         let isApplyingRemoteUpdate = false;
         let lastSyncTimestamp = 0;
 
-        // 預設互動狀態
+        // 預設互動狀態（寶寶＝女 👧🏻，貝貝＝男 👦🏻）
         function getDefaultState() {
             return {
                 updatedAt: 0,
                 mysteryMode: true,
-                revealedIds: [1], // 預設第一站已開啟，其餘可點盲盒解鎖
+                revealedIds: [1],
                 completedIds: [],
                 notes: {},
                 moods: {},
@@ -554,11 +554,11 @@
                 wowStars: 5,
                 bathBombName: '',
                 bathBombExcitement: '超級期待 ✨',
-                bbqReserved: false,
-                bbqChef: '',
+                jaiReserved: false,
+                jaiMustOrder: ['橘醬義大利麵', '薯條'],
                 metalworkItem: '',
                 metalworkCraftScore: 95,
-                hotpotItems: ['乾魷魚爆香', '蛋餃'],
+                bbqChef: '',
                 wishFromBaby: '',
                 wishFromBabe: '',
                 gelatoBaby: '',
@@ -633,7 +633,7 @@
                 lastSyncTimestamp = remoteTime;
                 isApplyingRemoteUpdate = true;
                 appState = { ...getDefaultState(), ...remoteData };
-                saveState(true); // 存入本機但不重複回推
+                saveState(true);
                 renderAll();
                 markSyncTimeNow();
                 isApplyingRemoteUpdate = false;
@@ -650,7 +650,6 @@
             const cleanRoom = syncConfig.roomCode || '1220baby';
             const fbUrl = (syncConfig.firebaseUrl || '').trim().replace(/\/+$/, '');
 
-            // 方案 B：若使用者有填寫 Firebase Realtime Database URL
             if (fbUrl) {
                 updateSyncStatusUI('syncing', `連線 Firebase 房間 ${cleanRoom}...`);
                 const endpoint = `${fbUrl}/baby_babe_dates/${cleanRoom}.json`;
@@ -672,7 +671,6 @@
                 return;
             }
 
-            // 方案 A（預設）：使用免費公開 Gun.js P2P 即時同步網路
             updateSyncStatusUI('syncing', `連線雲端房間 ${cleanRoom}...`);
             try {
                 if (typeof Gun === 'function') {
@@ -685,9 +683,8 @@
                         localStorage: false
                     });
 
-                    gunRoomNode = gunInstance.get('baby_babe_date_adventure_2026').get(cleanRoom);
+                    gunRoomNode = gunInstance.get('baby_babe_date_adventure_2026_v3').get(cleanRoom);
 
-                    // 監聽遠端房間變更
                     gunRoomNode.on((data) => {
                         if (data && data.payload) {
                             try {
@@ -698,7 +695,6 @@
                         updateSyncStatusUI('connected', `🟢 雙人雲端已連線 · ${cleanRoom}`);
                     });
 
-                    // 首次連線後若本機有較新資料則主動廣播一次
                     setTimeout(() => {
                         if (appState.updatedAt > 0) {
                             pushStateToCloud();
@@ -832,7 +828,6 @@
             const idx = appState.completedIds.indexOf(id);
             if (idx === -1) {
                 appState.completedIds.push(id);
-                // 自動解鎖下一站，讓盲盒體驗更順暢
                 if (id < 7 && !appState.revealedIds.includes(id + 1)) {
                     appState.revealedIds.push(id + 1);
                 }
@@ -935,30 +930,30 @@
                     `;
                 }
 
-                case 'bbq_wheel': {
+                case 'jai_pasta': {
+                    const dishes = ['橘醬義大利麵', '燉飯 / 披薩', '薯條', '奶蓋 / 特調飲品', '炸物拼盤'];
                     return `
-                        <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-3.5 space-y-3">
-                            <!-- 12/6 預約提醒切換 -->
-                            <div class="flex items-center justify-between bg-white/90 px-3 py-2 rounded-xl border border-rose-200/70">
-                                <span class="text-xs font-bold ${appState.bbqReserved ? 'text-pine' : 'text-berry'}">
-                                    ${appState.bbqReserved ? '✅ 12/6 訂位已確認完成！' : '⚠️ 提醒：12/6 記得預約金咕！'}
+                        <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 bg-white/90 px-3 py-2 rounded-xl border border-amber-200/70">
+                                <span class="text-xs font-bold ${appState.jaiReserved ? 'text-pine' : 'text-amber-800'}">
+                                    ${appState.jaiReserved ? '✅ JAI宅 西門店已預約 / 確認！' : '⚠️ 狀態：未預約（記得留意現場候位或訂位）'}
                                 </span>
-                                <button onclick="toggleBbqReserved()" 
-                                    class="px-2.5 py-1 rounded-lg text-[11px] font-black transition active:scale-95 ${appState.bbqReserved ? 'bg-pine text-white' : 'bg-berry text-white'}">
-                                    ${appState.bbqReserved ? '已訂位' : '點我確認'}
+                                <button onclick="toggleJaiReserved()" 
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-black transition active:scale-95 ${appState.jaiReserved ? 'bg-pine text-white' : 'bg-amber-500 text-white'}">
+                                    ${appState.jaiReserved ? '已處理' : '點我標記'}
                                 </button>
                             </div>
-
-                            <!-- 誰負責烤肉抽籤機 -->
-                            <div class="text-center space-y-2 pt-1">
-                                <p class="text-xs font-black text-cocoa">🥩 命運抽籤：今天這頓誰負責烤肉？</p>
-                                <div id="bbqResultBox" class="py-2 px-3 rounded-xl bg-white border-2 border-dashed border-berry/40 text-sm font-black text-berry">
-                                    ${appState.bbqChef ? `🎉 命運決定：${appState.bbqChef}` : '點擊下方按鈕抽出今日烤肉擔當！'}
-                                </div>
-                                <button id="spinBbqBtn" onclick="spinBbqChef()" 
-                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-berry to-rose-500 text-white text-xs font-black shadow-sm hover:brightness-105 active:scale-95 transition">
-                                    🎲 轉動烤肉命運輪盤
-                                </button>
+                            <p class="text-xs font-black text-cocoa">🍝 西門 JAI宅 想點清單：</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${dishes.map(item => {
+                                    const picked = appState.jaiMustOrder.includes(item);
+                                    return `
+                                        <button onclick="toggleJaiDish('${item}')" 
+                                            class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 ${picked ? 'bg-berry text-white border-berry shadow-xs' : 'bg-white text-cocoa border-amber-200 hover:bg-amber-100/60'}">
+                                            ${picked ? '✓ ' : '+ '}${item}
+                                        </button>
+                                    `;
+                                }).join('')}
                             </div>
                         </div>
                     `;
@@ -969,7 +964,7 @@
                         <div class="bg-amber-50/90 border border-amber-300/60 rounded-2xl p-3.5 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-black text-amber-900">💍 專屬金工信物紀錄</span>
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pine/10 text-pine">✨ 已完成預約</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pine/15 text-pine">✨ 13:30~16:00・完成</span>
                             </div>
                             <input type="text" value="${escapeHtml(appState.metalworkItem)}" 
                                 onchange="updateField('metalworkItem', this.value)"
@@ -987,25 +982,26 @@
                     `;
                 }
 
-                case 'hotpot_checklist': {
-                    const ingredients = ['乾魷魚爆香', '蛋餃', '芋頭', '排骨酥', '沙茶醬特調秘方', '花枝漿'];
+                case 'bbq_wheel': {
                     return `
-                        <div class="bg-orange-50/85 border border-orange-200/80 rounded-2xl p-3.5 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-black text-orange-950">🍲 雅香二店必拿食材勾選清單</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pine/15 text-pine">✨ 17:20 行程已確認</span>
+                        <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-3.5 space-y-3">
+                            <div class="flex items-center justify-between bg-white/90 px-3 py-2 rounded-xl border border-rose-200/70">
+                                <span class="text-xs font-bold text-pine">
+                                    ✅ 17:30 三角三韓國烤肉・狀態：完成 ✨
+                                </span>
+                                <span class="text-[11px] font-black text-berry">烤肉大餐</span>
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                                ${ingredients.map(item => {
-                                    const checked = appState.hotpotItems.includes(item);
-                                    return `
-                                        <button onclick="toggleHotpotItem('${item}')" 
-                                            class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition active:scale-95 ${checked ? 'bg-orange-600 text-white border-orange-600 shadow-xs' : 'bg-white text-cocoa border-orange-200 hover:bg-orange-100/50'}">
-                                            <i class="fa-solid ${checked ? 'fa-square-check' : 'fa-square'} opacity-80"></i>
-                                            <span class="truncate">${item}</span>
-                                        </button>
-                                    `;
-                                }).join('')}
+
+                            <!-- 誰負責烤肉抽籤機（寶寶＝女 👧🏻，貝貝＝男 👦🏻） -->
+                            <div class="text-center space-y-2 pt-1">
+                                <p class="text-xs font-black text-cocoa">🥩 命運抽籤：今天這頓誰負責烤肉？</p>
+                                <div id="bbqResultBox" class="py-2 px-3 rounded-xl bg-white border-2 border-dashed border-berry/40 text-sm font-black text-berry">
+                                    ${appState.bbqChef ? `🎉 命運決定：${appState.bbqChef}` : '點擊下方按鈕抽出今日烤肉擔當！'}
+                                </div>
+                                <button id="spinBbqBtn" onclick="spinBbqChef()" 
+                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-berry to-rose-500 text-white text-xs font-black shadow-sm hover:brightness-105 active:scale-95 transition">
+                                    🎲 轉動烤肉命運輪盤
+                                </button>
                             </div>
                         </div>
                     `;
@@ -1020,14 +1016,14 @@
                             </div>
                             <div class="space-y-2">
                                 <div>
-                                    <label class="block text-[11px] font-bold text-cocoaLight mb-1">👦🏻 寶寶寫給貝貝的小願望：</label>
+                                    <label class="block text-[11px] font-bold text-cocoaLight mb-1">👧🏻 寶寶寫給貝貝的小願望：</label>
                                     <input type="text" value="${escapeHtml(appState.wishFromBaby)}" 
                                         onchange="updateField('wishFromBaby', this.value)"
                                         placeholder="在聖誕燈海下想對貝貝說..." 
                                         class="w-full px-3 py-2 rounded-xl bg-white border border-pine/20 text-xs sm:text-sm focus:outline-none focus:border-pine">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold text-cocoaLight mb-1">👧🏻 貝貝寫給寶寶的小願望：</label>
+                                    <label class="block text-[11px] font-bold text-cocoaLight mb-1">👦🏻 貝貝寫給寶寶的小願望：</label>
                                     <input type="text" value="${escapeHtml(appState.wishFromBabe)}" 
                                         onchange="updateField('wishFromBabe', this.value)"
                                         placeholder="在聖誕燈海下想對寶寶說..." 
@@ -1042,18 +1038,18 @@
                     return `
                         <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-3.5 space-y-2.5">
                             <div class="flex items-center justify-between gap-2 bg-berry/10 px-2.5 py-1.5 rounded-xl">
-                                <span class="text-xs font-black text-berry">⏰ 緊急提醒：營業只到 20:00！</span>
+                                <span class="text-xs font-black text-berry">⏰ 提醒：營業開到 20:00！</span>
                                 <span class="text-[11px] font-bold text-berryDark">市集別逛過頭囉！</span>
                             </div>
                             <p class="text-xs font-black text-cocoa">🍨 一人選一球交換吃紀錄：</p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <input type="text" value="${escapeHtml(appState.gelatoBaby)}" 
                                     onchange="updateField('gelatoBaby', this.value)"
-                                    placeholder="👦🏻 寶寶選的口味..." 
+                                    placeholder="👧🏻 寶寶選的口味..." 
                                     class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm focus:outline-none focus:border-berry">
                                 <input type="text" value="${escapeHtml(appState.gelatoBabe)}" 
                                     onchange="updateField('gelatoBabe', this.value)"
-                                    placeholder="👧🏻 貝貝選的口味..." 
+                                    placeholder="👦🏻 貝貝選的口味..." 
                                     class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm focus:outline-none focus:border-berry">
                             </div>
                         </div>
@@ -1087,11 +1083,22 @@
             renderAll();
         }
 
-        function toggleBbqReserved() {
-            appState.bbqReserved = !appState.bbqReserved;
+        function toggleJaiReserved() {
+            appState.jaiReserved = !appState.jaiReserved;
             saveState();
             renderAll();
-            showToast(appState.bbqReserved ? '太棒了！金咕訂位已確認 ✅' : '已切回提醒狀態 ⚠️', '🥩');
+            showToast(appState.jaiReserved ? '已標記 JAI宅 狀態為已處理 ✅' : '已切回未預約提醒 ⚠️', '🍝');
+        }
+
+        function toggleJaiDish(item) {
+            const idx = appState.jaiMustOrder.indexOf(item);
+            if (idx === -1) {
+                appState.jaiMustOrder.push(item);
+            } else {
+                appState.jaiMustOrder.splice(idx, 1);
+            }
+            saveState();
+            renderAll();
         }
 
         function spinBbqChef() {
@@ -1100,8 +1107,8 @@
             if (!btn || !box) return;
 
             const options = [
-                '👦🏻 寶寶大廚親自掌廚！（貝貝負責張嘴吃）',
-                '👧🏻 貝貝主廚帥氣開烤！（寶寶負責拍手稱讚）',
+                '👦🏻 貝貝主廚帥氣開烤！（寶寶負責拍手稱讚）',
+                '👧🏻 寶寶大廚親自掌廚！（貝貝負責張嘴吃）',
                 '🧑‍🍳 呼叫店員歐巴桌邊代烤服務！',
                 '✌️ 剪刀石頭布！輸的人烤第一輪～',
                 '💑 兩人一人夾一邊，同心協力一起烤！'
@@ -1132,17 +1139,6 @@
             renderAll();
         }
 
-        function toggleHotpotItem(item) {
-            const idx = appState.hotpotItems.indexOf(item);
-            if (idx === -1) {
-                appState.hotpotItems.push(item);
-            } else {
-                appState.hotpotItems.splice(idx, 1);
-            }
-            saveState();
-            renderAll();
-        }
-
         function updateNote(id, text) {
             appState.notes[id] = text;
             saveState();
@@ -1163,14 +1159,13 @@
             const container = document.getElementById('itineraryContainer');
             const moodList = ['🥰', '🤤', '🤣', '🤩', '🥹'];
 
-            container.innerHTML = STOPS_DATA.map((stop, index) => {
+            container.innerHTML = STOPS_DATA.map((stop) => {
                 const isRevealed = !appState.mysteryMode || appState.revealedIds.includes(stop.id);
                 const isCompleted = appState.completedIds.includes(stop.id);
                 const noteText = appState.notes[stop.id] || '';
                 const currentMood = appState.moods[stop.id] || '';
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.mapQuery)}`;
 
-                // 如果處於盲盒模式且尚未解鎖
                 if (!isRevealed) {
                     return `
                         <article class="relative pt-3">
@@ -1203,22 +1198,18 @@
                     `;
                 }
 
-                // 已解鎖的拍立得手帳卡片
                 return `
                     <article class="relative pt-3 transition-all duration-300">
-                        <!-- 頂部紙膠帶 -->
                         <div class="${stop.tapeClass}"></div>
 
                         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-polaroid border ${isCompleted ? 'border-berry/40 bg-rose-50/10' : 'border-amber-900/10'} relative overflow-hidden">
                             
-                            <!-- 完成印章浮水印 -->
                             ${isCompleted ? `
                                 <div class="stamp-badge absolute top-4 right-4 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm pointer-events-none z-20 shadow-xs">
                                     💖 心動打卡完成！
                                 </div>
                             ` : ''}
 
-                            <!-- 卡片頂部時間與編號 -->
                             <div class="flex flex-wrap items-center gap-2 mb-2.5 pr-24">
                                 <span class="px-2.5 py-1 rounded-lg bg-berry text-white text-xs font-black tracking-wide shadow-2xs">
                                     ⏰ ${stop.time}
@@ -1228,7 +1219,6 @@
                                 </span>
                             </div>
 
-                            <!-- 站點主標題與導航按鈕 -->
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <h3 class="text-lg sm:text-xl font-black text-cocoa leading-snug flex items-center gap-2">
                                     <span class="text-2xl">${stop.icon}</span>
@@ -1236,7 +1226,6 @@
                                 </h3>
                             </div>
 
-                            <!-- 原本表格備註與導航快捷列 -->
                             <div class="flex flex-wrap items-center justify-between gap-2 bg-paper rounded-2xl px-3.5 py-2.5 mb-4 border border-amber-900/10">
                                 <p class="text-xs text-cocoaLight font-medium">
                                     <span class="font-bold text-cocoa">📝 行程筆記：</span>${stop.originalNote}
@@ -1248,7 +1237,6 @@
                                 </a>
                             </div>
 
-                            <!-- 情侶互動小任務框 -->
                             <div class="mb-4 pl-3 border-l-4 border-gold">
                                 <div class="text-[11px] font-black text-amber-700 uppercase tracking-wider mb-0.5">
                                     ✨ 寶寶貝貝專屬任務
@@ -1258,12 +1246,10 @@
                                 </p>
                             </div>
 
-                            <!-- 該站專屬互動小機關 -->
                             <div class="mb-4">
                                 ${renderSpecialWidget(stop)}
                             </div>
 
-                            <!-- 甜蜜回憶小筆記 & 心情貼圖 -->
                             <div class="bg-cream rounded-2xl p-3 border border-amber-900/10 mb-4 space-y-2">
                                 <div class="flex items-center justify-between">
                                     <span class="text-[11px] font-bold text-cocoaLight">💌 寫下這站的甜蜜回憶 / 備註：</span>
@@ -1282,7 +1268,6 @@
                                     class="w-full bg-white px-3 py-2 rounded-xl border border-amber-900/10 text-xs focus:outline-none focus:border-berry">
                             </div>
 
-                            <!-- 底部蓋章按鈕 -->
                             <button onclick="toggleCompleteStop(${stop.id})" 
                                 class="w-full py-3.5 rounded-2xl font-black text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-sm ${
                                     isCompleted 
@@ -1313,7 +1298,6 @@
             document.getElementById('certProgressCount').textContent = `${completedCount} / 7`;
             document.getElementById('certHeartScore').textContent = completedCount === 7 ? '∞ 無限心動！' : `${heartPercent}%`;
 
-            // 動態生成今日戰利品與回憶摘要
             const summaryItems = [
                 {
                     icon: '😱',
@@ -1326,33 +1310,32 @@
                     value: appState.bathBombName ? `${appState.bathBombName}（${appState.bathBombExcitement}）` : `尚未填寫款式（${appState.bathBombExcitement}）`
                 },
                 {
-                    icon: '🥩',
-                    label: '金咕韓式烤肉今日主廚',
-                    value: appState.bbqChef || '兩人一起幸福享用！'
+                    icon: '🍝',
+                    label: '11:00 午餐 JAI宅 義大利麵 西門店',
+                    value: `${appState.jaiReserved ? '已處理預約' : '尚未預約'}・想吃：${appState.jaiMustOrder.join('、') || '美味義麵'}`
                 },
                 {
                     icon: '💍',
-                    label: 'SHIYE 釸葉金工專屬信物',
+                    label: '13:30~16:00 SHIYE 釸葉金工研究室（完成）',
                     value: appState.metalworkItem ? `${appState.metalworkItem}（匠人滿意度 ${appState.metalworkCraftScore} 分）` : `專屬手作紀念（滿意度 ${appState.metalworkCraftScore} 分）`
                 },
                 {
-                    icon: '🍲',
-                    label: '雅香石頭火鍋二店（17:20）必點戰利品',
-                    value: appState.hotpotItems.length > 0 ? appState.hotpotItems.join('、') : '暖呼呼石頭火鍋大餐'
+                    icon: '🥩',
+                    label: '17:30 晚餐三角三韓國烤肉（完成）',
+                    value: appState.bbqChef || '兩人一起幸福享用韓式烤肉！'
                 },
                 {
                     icon: '🎄',
                     label: '中山-雙連聖誕市集許願紙條',
-                    value: `👦🏻 寶寶：「${appState.wishFromBaby || '希望每天都跟貝貝一樣開心！'}」<br>👧🏻 貝貝：「${appState.wishFromBabe || '希望跟寶寶一起去更多地方！'}」`
+                    value: `👧🏻 寶寶：「${appState.wishFromBaby || '希望每天都跟貝貝一樣開心！'}」<br>👦🏻 貝貝：「${appState.wishFromBabe || '希望跟寶寶一起去更多地方！'}」`
                 },
                 {
                     icon: '🍨',
-                    label: 'Cotta Gelateria 壓軸冰淇淋口味',
-                    value: `👦🏻 寶寶選：${appState.gelatoBaby || '神秘甜蜜口味'} ｜ 👧🏻 貝貝選：${appState.gelatoBabe || '幸福滿分口味'}`
+                    label: 'Cotta Gelateria（開到20:00）壓軸冰淇淋',
+                    value: `👧🏻 寶寶選：${appState.gelatoBaby || '神秘甜蜜口味'} ｜ 👦🏻 貝貝選：${appState.gelatoBabe || '幸福滿分口味'}`
                 }
             ];
 
-            // 收集各站額外寫的筆記
             const customNotes = STOPS_DATA
                 .filter(s => appState.notes[s.id] && appState.notes[s.id].trim() !== '')
                 .map(s => `<li class="text-xs text-cocoa">• <span class="font-bold">${s.title}</span>：${escapeHtml(appState.notes[s.id])} ${appState.moods[s.id] || ''}</li>`)
@@ -1397,15 +1380,15 @@
                 `--------------------------------`,
                 `😱 復仇者聯盟驚訝演技：${appState.wowStars} 顆星`,
                 `🛁 加絨的泡澡球：${appState.bathBombName || '可愛泡澡球'} (${appState.bathBombExcitement})`,
-                `🥩 金咕烤肉掌廚：${appState.bbqChef || '一起幸福吃肉'}`,
-                `💍 SHIYE 金工信物：${appState.metalworkItem || '專屬手作飾品'} (${appState.metalworkCraftScore}分)`,
-                `🍲 雅香二店(17:20)必吃：${appState.hotpotItems.join('、') || '暖心火鍋'}`,
+                `🍝 11:00 午餐 JAI宅 西門店：${appState.jaiMustOrder.join('、') || '美味義麵'} (${appState.jaiReserved ? '已預約' : '未預約'})`,
+                `💍 13:30~16:00 SHIYE 金工信物（完成）：${appState.metalworkItem || '專屬手作飾品'} (${appState.metalworkCraftScore}分)`,
+                `🥩 17:30 晚餐三角三韓國烤肉（完成）：${appState.bbqChef || '一起幸福吃烤肉'}`,
                 `🎄 聖誕市集許願：`,
-                `   👦🏻 寶寶：${appState.wishFromBaby || '每天都跟貝貝甜蜜蜜'}`,
-                `   👧🏻 貝貝：${appState.wishFromBabe || '跟寶寶一起創造更多回憶'}`,
-                `🍨 Cotta Gelateria 冰淇淋：寶寶(${appState.gelatoBaby || '超好吃'}) & 貝貝(${appState.gelatoBabe || '超幸福'})`,
+                `   👧🏻 寶寶：${appState.wishFromBaby || '每天都跟貝貝甜蜜蜜'}`,
+                `   👦🏻 貝貝：${appState.wishFromBabe || '跟寶寶一起創造更多回憶'}`,
+                `🍨 Cotta Gelateria（開到20:00）冰淇淋：👧🏻 寶寶(${appState.gelatoBaby || '超好吃'}) & 👦🏻 貝貝(${appState.gelatoBabe || '超幸福'})`,
                 `--------------------------------`,
-                `💖 認證人：寶寶 & 貝貝 (2026.12.20)`
+                `💖 認證人：👧🏻 寶寶 & 👦🏻 貝貝 (2026.12.20)`
             ];
 
             const fullText = lines.join('\n');
@@ -1438,7 +1421,7 @@
             localStorage.removeItem(`${STORAGE_KEY}_${syncConfig.roomCode}`);
             appState = getDefaultState();
             appState.updatedAt = Date.now();
-            saveState(false); // 同步重置狀態給另一半
+            saveState(false);
             closeResetModal();
             renderAll();
             showToast('已重置房間內所有進度，準備重新出發！🎄', '✨');
@@ -1475,7 +1458,6 @@
             };
             localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
 
-            // 更新網址列參數但不重新整理頁面
             const newUrl = new URL(window.location.href);
             newUrl.searchParams.set('room', cleanRoom);
             window.history.replaceState({}, '', newUrl.toString());
